@@ -1,0 +1,92 @@
+{
+  "creators": [
+    {
+      "id": "lena",
+      "name": "Lena Pulse",
+      "password": "pulse123",
+      "subscribers": 421000,
+      "likes": 128000,
+      "views": 1840000,
+      "verified": false,
+      "isAdmin": false,
+      "isBot": true,
+      "iconUrl": "https://i.pravatar.cc/64?img=32",
+      "bannerUrl": "https://picsum.photos/seed/lena/1200/400",
+      "subscriptions": []
+    },
+    {
+      "id": "kai",
+      "name": "Kai Tempo",
+      "password": "tempo321",
+      "subscribers": 563000,
+      "likes": 310000,
+      "views": 2750000,
+      "verified": false,
+      "isAdmin": false,
+      "isBot": true,
+      "iconUrl": "https://i.pravatar.cc/64?img=45",
+      "bannerUrl": "https://picsum.photos/seed/kai/1200/400",
+      "subscriptions": []
+    },
+    {
+      "id": "vee",
+      "name": "Vee Orion",
+      "password": "orion654",
+      "subscribers": 421100,
+      "likes": 210000,
+      "views": 2200000,
+      "verified": false,
+      "isAdmin": false,
+      "isBot": true,
+      "iconUrl": "https://i.pravatar.cc/64?img=26",
+      "bannerUrl": "https://picsum.photos/seed/vee/1200/400",
+      "subscriptions": []
+    },
+    {
+      "id": "shark",
+      "name": "SharkIsCool_29",
+      "password": "Reyven@2329",
+      "subscribers": 999700,
+      "likes": 870000,
+      "views": 9600000,
+      "verified": true,
+      "isAdmin": true,
+      "isBot": false,
+      "iconUrl": "https://i.pravatar.cc/64?img=12",
+      "bannerUrl": "https://picsum.photos/seed/shark/1200/400",
+      "subscriptions": []
+    }
+  ],
+  "posts": [
+    {
+      "id": "neon-ride",
+      "title": "Neon Ride",
+      "creatorId": "lena",
+      "description": "Quick POV through neon-lit alleys with synth waves.",
+      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "likes": 2147,
+      "views": 14300,
+      "duration": "00:15"
+    },
+    {
+      "id": "speed-stack",
+      "title": "Speed Stack",
+      "creatorId": "kai",
+      "description": "One-shot stack of tricks with a lo-fi beat drop.",
+      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4?seed=2",
+      "likes": 5630,
+      "views": 27890,
+      "duration": "00:12"
+    },
+    {
+      "id": "midnight-chill",
+      "title": "Midnight Chill",
+      "creatorId": "vee",
+      "description": "Slow-mo rain drops on chrome followed by a smile.",
+      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4?seed=3",
+      "likes": 4211,
+      "views": 19200,
+      "duration": "00:23"
+    }
+  ]
+}

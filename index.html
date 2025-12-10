@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShortLoop | Video Shorts Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-mark">
+      <span class="dot"></span>
+      <strong>BCMS MEDIA&gt;LOL</strong>
+    </div>
+    <p>Capture, polish, and post bite-sized videos without leaving the browser.</p>
+    <div class="header-actions">
+      <input id="creatorSearch" list="creatorOptions" type="search" placeholder="Search titles or creators" aria-label="Search creators">
+      <datalist id="creatorOptions"></datalist>
+      <button class="primary">New Short</button>
+    </div>
+    <div class="channel-summary">
+      <img src="https://picsum.photos/seed/shortloop/64" alt="Channel icon" id="currentIcon">
+      <div>
+        <strong id="currentUserName">Not signed in</strong>
+        <small id="currentUserNote">Login to manage BCMS MEDIA&gt;LOL</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="hero-card">
+        <h1>BCMS MEDIA&gt;LOL Shorts Studio</h1>
+        <p>Drag in a clip, add text or audio, and serve it straight to a responsive feed.</p>
+        <ul>
+          <li>Instant encoding preview</li>
+          <li>Auto loop-ready</li>
+          <li>Community-friendly captions</li>
+        </ul>
+        <div class="hero-stats">
+          <strong>2.1M</strong>
+          <span>daily spins</span>
+        </div>
+      </div>
+      <div class="channel-banner" id="channelBanner">
+        <div>
+          <h3 id="bannerTitle">BCMS MEDIA&gt;LOL</h3>
+          <p id="bannerSubtitle">Log in to personalize your channel cover.</p>
+        </div>
+      </div>
+    </section>
+    <div class="search-detail" id="searchDetail">
+      <div>
+        <p id="searchDescription">Discover shorts by title or creator.</p>
+        <div class="view-toggle" id="viewToggle">
+          <button type="button" class="shorts-button" id="shortsToggle" aria-label="Shorts">S</button>
+          <button type="button" class="secondary" id="browseButton">Browse</button>
+        </div>
+      </div>
+      <div class="search-actions">
+        <button type="button" id="viewChannelPosts" class="secondary" hidden>View channel posts</button>
+        <button type="button" id="clearChannelView" class="secondary" hidden>Show all shorts</button>
+      </div>
+    </div>
+
+    <section class="feed" id="feed">
+      <!-- video posts inserted by script -->
+    </section>
+
+    <section class="watching" id="watching">
+      <div class="watching-header">
+        <div>
+          <p class="eyebrow">Watching now</p>
+          <h2 id="topCreator">Top creator</h2>
+        </div>
+        <small>sorted by subscribers</small>
+      </div>
+      <ul id="watchingList"></ul>
+    </section>
+
+    <section class="post-panel">
+      <h2>Post a Short</h2>
+      <form id="postForm">
+        <label for="creator">Creator name</label>
+        <input type="text" id="creator" name="creator" placeholder="e.g. Mira Pulse" required>
+
+        <label for="title">Short title</label>
+        <input type="text" id="title" name="title" placeholder="Describe the vibe" required>
+
+        <label for="description">Description (optional)</label>
+        <textarea id="description" name="description" rows="3" placeholder="Tell the story behind the cut"></textarea>
+
+        <label for="video">Video URL (optional when uploading)</label>
+        <input type="url" id="video" name="video" placeholder="https://...">
+
+        <label for="videoFile">Upload from camera roll</label>
+        <input type="file" id="videoFile" name="videoFile" accept="video/*" capture>
+
+        <label for="thumbnailFile">Optional JPEG thumbnail</label>
+        <input type="file" id="thumbnailFile" name="thumbnailFile" accept="image/jpeg">
+
+        <div class="record-toolbar">
+          <button type="button" id="recordScreen">Record screen + mic</button>
+          <span id="recordStatus">idle</span>
+        </div>
+        <video id="recordPreview" controls playsinline muted hidden></video>
+
+        <button type="submit" class="primary">Publish to feed</button>
+      </form>
+    </section>
+
+    <section class="auth-panel" id="authPanel">
+      <div>
+        <h3>Create a channel</h3>
+        <form id="signupForm">
+          <label for="signupName">Channel name</label>
+          <input id="signupName" name="signupName" type="text" placeholder="e.g. VibeSwitch" required>
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" name="signupPassword" type="password" required>
+          <button type="submit">Sign up</button>
+        </form>
+      </div>
+      <div>
+        <h3>Login</h3>
+        <form id="loginForm">
+          <label for="loginName">Channel name</label>
+          <input id="loginName" name="loginName" type="text" required>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="loginPassword" type="password" required>
+          <button type="submit">Log in</button>
+        </form>
+      </div>
+      <div class="auth-status">
+        <p id="authMessage"></p>
+        <p id="currentUser" class="pill"></p>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" aria-live="polite">
+      <h3>Admin commands</h3>
+      <p>Only visible to SharkIsCool_29.</p>
+      <div class="admin-grid">
+        <label>
+          Select creator
+          <select id="adminCreatorSelect"></select>
+        </label>
+        <button type="button" id="adminVerify">Grant blue check</button>
+        <button type="button" id="adminDeleteChannel" class="danger">Delete creator</button>
+        <button type="button" id="adminPurgeBots" class="danger">Remove bot creators</button>
+      </div>
+      <div class="admin-stats-grid">
+        <label>
+          Subscribers
+          <input id="adminSubscribers" type="number" min="0">
+        </label>
+        <label>
+          Likes
+          <input id="adminLikes" type="number" min="0">
+        </label>
+        <label>
+          Views
+          <input id="adminViews" type="number" min="0">
+        </label>
+      </div>
+      <div class="admin-controls">
+        <label>
+          Remove subs
+          <input id="adminRemoveSubs" type="number" min="0" placeholder="count">
+        </label>
+        <button type="button" id="adminRemoveSubscriberButton">Delete subs</button>
+        <button type="button" id="adminUpdateStats">Apply stats</button>
+        <button type="button" id="adminBoost">Boost top creator (+500 subs)</button>
+        <button type="button" id="adminFeature">Feature next post</button>
+      </div>
+      <p class="admin-status" id="adminStatus"></p>
+    </section>
+  </main>
+
+  <div class="auth-shield" id="authShield">
+    <p>Welcome to BCMS MEDIA&gt;LOL—create an account or log in to continue browsing.</p>
+    <button id="authShieldFocus" type="button">Open login form</button>
+  </div>
+
+  <section class="settings-panel" id="settingsPanel">
+    <h3>Channel settings</h3>
+    <form id="settingsForm">
+      <label for="settingsName">Channel display name</label>
+      <input id="settingsName" type="text" placeholder="New channel name">
+
+      <label for="settingsIcon">Profile icon URL</label>
+      <input id="settingsIcon" type="url" placeholder="https://">
+
+      <label for="settingsBanner">Banner image URL</label>
+      <input id="settingsBanner" type="url" placeholder="https://">
+
+      <button id="settingsApply" type="button" class="secondary">Save settings</button>
+    </form>
+    <button id="logoutButton" type="button" class="secondary">Log out</button>
+    <button id="deleteChannelButton" type="button" class="secondary danger">Delete channel</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
